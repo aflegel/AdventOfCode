@@ -8,7 +8,7 @@ internal static class ResolutionService
 	public static async Task<IAdventDay> GetDay(int year, int day)
 	{
 		var assembly = Libraries.Get(year)
-			 ?? throw new EntryPointNotFoundException();
+			 ?? throw new EntryPointNotFoundException($"Assembly not found for year {year}. Add to ResolutionService.Libraries.Get()");
 
 		var type = assembly.GetTypes().FirstOrDefault(t => t.Name == $"Day{day:D2}")
 			?? throw new EntryPointNotFoundException();
@@ -44,6 +44,7 @@ internal sealed class Libraries
 		2023 => typeof(Y2023.Day01).Assembly,
 		2024 => typeof(Y2024.Day01).Assembly,
 		2025 => typeof(Y2025.Day01).Assembly,
+		2026 => typeof(Y2026.Day01).Assembly,
 		_ => default
 	};
 }

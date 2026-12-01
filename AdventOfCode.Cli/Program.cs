@@ -7,7 +7,7 @@ var handler = new CliHandler();
 
 do
 {
-	Console.WriteLine("Enter the deets");
+	Console.WriteLine("Enter the deets (YYYY MM DD)");
 	var data = Console.ReadLine();
 
 	var arguments = data?.Split(' ') ?? [];
@@ -33,7 +33,7 @@ internal class CliHandler
 	{
 		RootCommand = [];
 
-		var year = new Argument<int>("year") { Description = "Relevant year to solve, 2014-2024" };
+		var year = new Argument<int>("year") { Description = $"Relevant year to solve, 2014-{DateTime.UtcNow:yyyy}" };
 		var day = new Argument<int>("day") { Description = "Relevant day to solve, 1-25" };
 		var part = new Argument<int>("part") { Description = "Part 1 or 2" };
 		RootCommand.Arguments.Add(year);
