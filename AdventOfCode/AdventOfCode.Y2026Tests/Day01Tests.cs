@@ -6,7 +6,27 @@ namespace AdventOfCode.Y2026Tests;
 
 public class Day01Tests
 {
-	private readonly string input = @"";
+	private readonly string input = @"57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76";
 
 	[Fact]
 	public void Part1ShouldMatchExampleCount()
@@ -15,7 +35,7 @@ public class Day01Tests
 
 		var answer = day.Part1();
 
-		answer.Should().Be("");
+		answer.Should().Be("186276");
 	}
 
 	[Fact]
@@ -25,6 +45,6 @@ public class Day01Tests
 
 		var answer = day.Part2();
 
-		answer.Should().Be("");
+		answer.Should().Be("193050");
 	}
 }
