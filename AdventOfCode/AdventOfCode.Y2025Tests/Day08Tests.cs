@@ -1,5 +1,4 @@
-﻿using AdventOfCode.Core;
-using AdventOfCode.Y2025;
+﻿using AdventOfCode.Y2025;
 using FluentAssertions;
 using Xunit;
 

@@ -1,4 +1,3 @@
-using System.Collections;
 using AdventOfCode.Core;
 
 namespace AdventOfCode.Y2024;
