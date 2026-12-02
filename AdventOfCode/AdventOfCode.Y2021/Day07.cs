@@ -1,6 +1,4 @@
-﻿using AdventOfCode.Core;
-
-namespace AdventOfCode.Y2021;
+﻿namespace AdventOfCode.Y2021;
 
 public class Day07(string input) : IAdventDay
 {

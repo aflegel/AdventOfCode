@@ -1,5 +1,4 @@
 ﻿using System.Numerics;
-using AdventOfCode.Core;
 
 namespace AdventOfCode.Y2021;
 

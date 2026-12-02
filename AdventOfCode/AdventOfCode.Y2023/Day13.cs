@@ -1,6 +1,4 @@
-﻿using AdventOfCode.Core;
-
-namespace AdventOfCode.Y2023;
+﻿namespace AdventOfCode.Y2023;
 
 public class Day13(string input) : IAdventDay
 {
@@ -9,9 +7,9 @@ public class Day13(string input) : IAdventDay
 	public string Part1()
 	{
 		var result = InputArray.Sum(
-			grid => 
-				TryFindMirror(grid) * 100 
-				?? TryFindMirror(Transpose(grid)) 
+			grid =>
+				TryFindMirror(grid) * 100
+				?? TryFindMirror(Transpose(grid))
 				?? 0);
 
 		return result.ToString();
@@ -51,9 +49,9 @@ public class Day13(string input) : IAdventDay
 	public string Part2()
 	{
 		var result = InputArray.Sum(
-			grid => 
-				TryFindSmudgeMirror(grid) * 100 
-				?? TryFindSmudgeMirror(Transpose(grid)) 
+			grid =>
+				TryFindSmudgeMirror(grid) * 100
+				?? TryFindSmudgeMirror(Transpose(grid))
 				?? 0);
 
 		return result.ToString();

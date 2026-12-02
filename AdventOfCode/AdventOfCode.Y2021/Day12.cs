@@ -1,5 +1,4 @@
 ﻿using System.Diagnostics.CodeAnalysis;
-using AdventOfCode.Core;
 
 namespace AdventOfCode.Y2021;
 

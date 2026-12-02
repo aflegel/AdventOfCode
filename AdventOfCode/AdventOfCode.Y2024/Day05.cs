@@ -1,5 +1,4 @@
 using System.Data;
-using AdventOfCode.Core;
 
 namespace AdventOfCode.Y2024;
 

@@ -1,6 +1,4 @@
-﻿using AdventOfCode.Core;
-
-namespace AdventOfCode.Y2023;
+﻿namespace AdventOfCode.Y2023;
 
 public class Day08 : IAdventDay
 {
@@ -123,7 +121,7 @@ public class Day08 : IAdventDay
 				divisor++;
 			}
 
-			// Check if all element_array is 1 indicate 
+			// Check if all element_array is 1 indicate
 			// we found all factors and terminate while loop.
 			if (counter == elements.Length)
 			{

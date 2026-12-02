@@ -1,5 +1,4 @@
-﻿using AdventOfCode.Core;
-using AdventOfCode.Map;
+﻿using AdventOfCode.Map;
 
 namespace AdventOfCode.Y2021;
 

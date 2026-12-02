@@ -1,5 +1,4 @@
-﻿using AdventOfCode.Core;
-using System.Data;
+﻿using System.Data;
 using System.Diagnostics.CodeAnalysis;
 
 namespace AdventOfCode.Y2023;

@@ -1,6 +1,4 @@
-﻿using AdventOfCode.Core;
-
-namespace AdventOfCode.Y2021;
+﻿namespace AdventOfCode.Y2021;
 
 public class Day06(string input) : IAdventDay
 {
@@ -22,7 +20,7 @@ public class Day06(string input) : IAdventDay
 			fishBuckets[6] += newFish;
 			fishBuckets.Add(newFish);
 		}
-		
+
 		return fishBuckets.Sum(s => s);
 	}
 

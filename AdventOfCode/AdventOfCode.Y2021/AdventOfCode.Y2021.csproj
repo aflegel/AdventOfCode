@@ -6,6 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Using Include="AdventOfCode.Core" />
+  </ItemGroup>
 
    <ItemGroup>
     <None Update="**\*.txt">
