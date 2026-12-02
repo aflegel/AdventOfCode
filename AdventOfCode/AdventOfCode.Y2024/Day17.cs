@@ -1,4 +1,4 @@
-namespace AdventOfCode.Y2024;
+﻿namespace AdventOfCode.Y2024;
 
 public class Day17(string input) : IAdventDay
 {
@@ -76,6 +76,9 @@ public class Day17(string input) : IAdventDay
 		{
 			var newRegister = register * 8L + delta;
 			var output = RunProgram(newRegister, InputInstructions).ToArray();
+
+			if (i + 1 > output.Length)
+				continue;
 
 			if (InputInstructions[^(i + 1)] != output[^(i + 1)])
 				continue;
