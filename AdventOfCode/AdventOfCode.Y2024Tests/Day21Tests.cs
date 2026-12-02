@@ -1,4 +1,4 @@
-using FluentAssertions;
+﻿using FluentAssertions;
 
 namespace AdventOfCode.Y2024Tests;
 
@@ -27,6 +27,6 @@ public class Day21Tests
 
 		var answer = day.Part2();
 
-		answer.Should().Be("0");
+		answer.Should().Be("154115708116294");
 	}
 }
