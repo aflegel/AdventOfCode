@@ -17,7 +17,7 @@ public class Day19(string input) : IAdventDay
 			})]
 		})];
 
-	private class Sensor
+	private record Sensor
 	{
 		public int Id { get; set; }
 		public Vector3 Position { get; set; }

@@ -8,7 +8,7 @@ public class Day01(string input) : IAdventDay
 		=> InputArray.Select((item, index) => (item, index))
 			//skip 0
 			.Skip(1)
-			.Where(w => InputArray[w.index - 1] < w.item).Count().ToString();
+			.Count(w => InputArray[w.index - 1] < w.item).ToString();
 
 	public string Part2()
 	{
@@ -18,7 +18,7 @@ public class Day01(string input) : IAdventDay
 		var increases = sums.Select((item, index) => (item, index))
 			//skip 0
 			.Skip(1)
-			.Where(w => sums[w.index - 1] < w.item).Count();
+			.Count(w => sums[w.index - 1] < w.item);
 
 		return increases.ToString();
 	}

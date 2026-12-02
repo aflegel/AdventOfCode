@@ -2,11 +2,8 @@
 
 public class Day06 : IAdventDay
 {
-	private class Operation
-	{
-		public List<string> Numbers { get; set; }
-		public string OpCode { get; set; }
-	}
+	private record Operation(List<string> Numbers, string OpCode);
+
 	private List<Operation> InputArray { get; }
 
 	public Day06(string input)
@@ -18,18 +15,18 @@ public class Day06 : IAdventDay
 
 		for (var i = 0; i < operations.Count - 1; i++)
 		{
-			InputArray.Add(new Operation
-			{
-				Numbers = [.. raw.Take(raw.Length - 1).Select(s => s[operations[i].i..(operations[i + 1].i - 1)])],
-				OpCode = $"{operations[i].s}"
-			});
+			InputArray.Add(new Operation(
+
+				Numbers: [.. raw.Take(raw.Length - 1).Select(s => s[operations[i].i..(operations[i + 1].i - 1)])],
+				OpCode: $"{operations[i].s}"
+			));
 		}
 
 		InputArray.Add(new Operation
-		{
-			Numbers = [.. raw.Take(raw.Length - 1).Select(s => s[operations.Last().i..])],
-			OpCode = $"{operations.Last().s}"
-		});
+		(
+			Numbers: [.. raw.Take(raw.Length - 1).Select(s => s[operations.Last().i..])],
+			OpCode: $"{operations.Last().s}"
+		));
 	}
 
 	public string Part1() => InputArray.Sum(s => ProcessMath([.. s.Numbers.Select(num => long.Parse(num))], s.OpCode)).ToString();
@@ -49,7 +46,7 @@ public class Day06 : IAdventDay
 		return result;
 	}
 
-	public string Part2() => InputArray.Sum(s => ProcessMath([..NumberFixer(s.Numbers)], s.OpCode)).ToString();
+	public string Part2() => InputArray.Sum(s => ProcessMath([.. NumberFixer(s.Numbers)], s.OpCode)).ToString();
 
 	private static IEnumerable<long> NumberFixer(List<string> numbers)
 	{
@@ -58,13 +55,13 @@ public class Day06 : IAdventDay
 		for (var i = 0; i < max; i++)
 		{
 			var current = "";
-			foreach(var next in numbers)
+			foreach (var next in numbers)
 			{
 				if (next.Length <= i)
 					continue;
 				current = $"{current}{next[i]}";
 			}
-			yield return long.Parse( current);
+			yield return long.Parse(current);
 		}
 	}
 }

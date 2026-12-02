@@ -4,11 +4,7 @@ namespace AdventOfCode.Y2021;
 
 public class Day12(string input) : IAdventDay
 {
-	private record Cave
-	{
-		public string Name { get; set; }
-		public List<Cave> Caves { get; set; }
-	}
+	private record Cave(string Name, List<Cave> Caves);
 
 	internal class EnumerableComparer : IEqualityComparer<string[]>
 	{
@@ -26,7 +22,7 @@ public class Day12(string input) : IAdventDay
 
 	private Cave[] BuildCaves()
 	{
-		var caves = InputArray.SelectMany(s => s).Distinct().Select(s => new Cave { Name = s, Caves = new List<Cave>() }).ToArray();
+		var caves = InputArray.SelectMany(s => s).Distinct().Select(s => new Cave(Name: s, Caves: [])).ToArray();
 
 		foreach (var item in InputArray)
 		{

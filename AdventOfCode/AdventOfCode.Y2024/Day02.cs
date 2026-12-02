@@ -1,10 +1,10 @@
-namespace AdventOfCode.Y2024;
+﻿namespace AdventOfCode.Y2024;
 
 public class Day02(string input) : IAdventDay
 {
 	private int[][] InputArray { get; } = [.. input.Split("\n").Select(s => s.Split(" ").Select(s => Convert.ToInt32(s)).ToArray())];
 
-	public string Part1() => InputArray.Where(Verify).Count().ToString();
+	public string Part1() => InputArray.Count(Verify).ToString();
 
 	private static bool Verify(int[] input)
 	{
@@ -27,7 +27,7 @@ public class Day02(string input) : IAdventDay
 		return true;
 	}
 
-	public string Part2() => InputArray.Where(VerifySafeRemove).Count().ToString();
+	public string Part2() => InputArray.Count(VerifySafeRemove).ToString();
 
 	private static bool VerifySafeRemove(int[] input)
 	{
