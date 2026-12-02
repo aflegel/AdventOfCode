@@ -1,6 +1,4 @@
-﻿using Xunit;
-using AdventOfCode.Y2021;
-using FluentAssertions;
+﻿using FluentAssertions;
 
 namespace AdventOfCode.Y2021Tests;
 
@@ -16,7 +14,7 @@ public class Day01Tests
 269
 260
 263";
-	
+
 	[Fact]
 	public void Part1SouldMatchExampleCount()
 	{

@@ -1,6 +1,4 @@
-﻿using Xunit;
-
-namespace AdventOfCode.Y2021Tests;
+﻿namespace AdventOfCode.Y2021Tests;
 
 public class Day24Tests
 {

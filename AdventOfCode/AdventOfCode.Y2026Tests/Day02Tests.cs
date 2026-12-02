@@ -1,13 +1,9 @@
-﻿using AdventOfCode.Y2026;
-using FluentAssertions;
-using Xunit;
+﻿using FluentAssertions;
 
 namespace AdventOfCode.Y2026Tests;
 
 public class Day02Tests
 {
-	private readonly string input = @"obbvb";
-
 	[Theory]
 	[InlineData("obbvb","16")]
 	[InlineData("roygbv","11")]

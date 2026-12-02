@@ -1,6 +1,4 @@
-﻿using AdventOfCode.Y2022;
-using FluentAssertions;
-using Xunit;
+﻿using FluentAssertions;
 
 namespace AdventOfCode.Y2022Tests;
 
