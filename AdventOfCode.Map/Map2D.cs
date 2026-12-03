@@ -17,6 +17,7 @@ public class Map2D<T> : IEnumerable<(Position2D index, T value)>, IEnumerable
 	public int Height => _map.GetLength(0);
 
 	public bool OutOfBounds(Position2D position) => position.X < 0 || position.Y < 0 || position.X >= Width || position.Y >= Height;
+	public bool OutOfBounds(IEnumerable<Position2D> positions) => positions.Any(OutOfBounds);
 
 	public static Map2D<char> FromString(string input)
 	{

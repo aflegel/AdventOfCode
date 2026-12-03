@@ -25,7 +25,7 @@ public class Day02(string input) : IAdventDay
 
 	public string Part2()
 	{
-		var adjusted = string.Join("", input.OrderBy(o => Rvbgyo.IndexOf(o)));
+		var adjusted = string.Join("", input.OrderBy(Rvbgyo.IndexOf));
 		return RunProgram(adjusted).ToString();
 	}
 }
