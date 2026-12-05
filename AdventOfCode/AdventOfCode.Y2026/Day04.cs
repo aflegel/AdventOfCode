@@ -1,6 +1,4 @@
-﻿using System.Text;
-
-namespace AdventOfCode.Y2026;
+﻿namespace AdventOfCode.Y2026;
 
 public class Day04(string input) : IAdventDay
 {
