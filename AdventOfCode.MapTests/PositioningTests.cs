@@ -62,7 +62,7 @@ MXMXAXMASX";
 		var map = Map2D<char>.FromString(input);
 		var testPos = new Position2D(5, 5);
 
-		var adj = map.GetAdjacents(testPos, [Direction.DownLeft, Direction.Right]);
+		var adj = map.GetNeighbours(testPos, [Direction.DownLeft, Direction.Right]);
 		var expected = new List<Position2D>() { new(4, 6), new(6, 5) };
 		adj.Should().BeEquivalentTo(expected);
 	}

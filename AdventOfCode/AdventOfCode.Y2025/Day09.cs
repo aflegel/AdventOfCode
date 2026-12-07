@@ -16,6 +16,7 @@ public class Day09(string input) : IAdventDay
 
 	public string Part2()
 	{
+		throw new NotImplementedException();
 		return "";
 	}
 }

@@ -59,16 +59,38 @@ public class Map2D<T> : IEnumerable<(Position2D index, T value)>, IEnumerable
 		}
 	}
 
+	/// <summary>
+	/// Returns all in bounds neighbour positions
+	/// </summary>
+	/// <param name="position"></param>
+	/// <returns></returns>
 	public IEnumerable<Position2D> GetAdjacent(Position2D position)
-		=> GetAdjacents(position, Enum.GetValues<Direction>());
+		=> GetNeighbours(position, Enum.GetValues<Direction>());
 
+	/// <summary>
+
+	/// Returns all in bounds diagonal neighbour positions
+	/// </summary>
+	/// <param name="position"></param>
+	/// <returns></returns>
 	public IEnumerable<Position2D> GetDiagonal(Position2D position)
-		=> GetAdjacents(position, [Direction.UpRight, Direction.UpLeft, Direction.DownLeft, Direction.DownRight]);
+		=> GetNeighbours(position, [Direction.UpRight, Direction.UpLeft, Direction.DownLeft, Direction.DownRight]);
 
+	/// <summary>
+	/// Returns all in bounds orthogonal neighbour positions
+	/// </summary>
+	/// <param name="position"></param>
+	/// <returns></returns>
 	public IEnumerable<Position2D> GetOrthogonal(Position2D position)
-		=> GetAdjacents(position, [Direction.Right, Direction.Up, Direction.Left, Direction.Down]);
+		=> GetNeighbours(position, [Direction.Right, Direction.Up, Direction.Left, Direction.Down]);
 
-	public IEnumerable<Position2D> GetAdjacents(Position2D position, Direction[] directions)
+	/// <summary>
+	/// Returns all in bounds neighbour positions for directions
+	/// </summary>
+	/// <param name="position"></param>
+	/// <param name="directions">directions for select neighbour positions</param>
+	/// <returns></returns>
+	public IEnumerable<Position2D> GetNeighbours(Position2D position, Direction[] directions)
 		=> directions.Select(s => position.Move(s)).Where(next => !OutOfBounds(next));
 
 	public IEnumerable<(Position2D index, T value)> Row(int y)
@@ -128,6 +150,49 @@ public class Map2D<T> : IEnumerable<(Position2D index, T value)>, IEnumerable
 	public Map2D<T> Clone() => new(_map.Clone() as T[,]);
 	public IEnumerator<(Position2D index, T value)> GetEnumerator() => Positions().Select(s => (s, _map[s.Y, s.X])).GetEnumerator();
 	IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+	public Map2D<T> Rotate()
+	{
+		var newMap = new Map2D<T>(Height, Width);
+		for (var y = 0; y < Height; y++)
+		{
+			for (var x = 0; x < Width; x++)
+			{
+				newMap[new(Height - 1 - y, x)] = this[new(x, y)];
+			}
+		}
+
+		return newMap;
+	}
+
+	public Map2D<T> FlipHorizontal()
+	{
+		var newMap = new Map2D<T>(Width, Height);
+		for (var y = 0; y < Height; y++)
+		{
+			for (var x = 0; x < Width; x++)
+			{
+				newMap[new(x, Height - 1 - y)] = this[new(x, y)];
+			}
+		}
+
+		return newMap;
+	}
+
+	public Map2D<T> FlipVertical()
+	{
+		var newMap = new Map2D<T>(Width, Height);
+		for (var x = 0; x < Width; x++)
+		{
+			for (var y = 0; y < Height; y++)
+			{
+
+				newMap[new(Width - 1 - x, y)] = this[new(x, y)];
+			}
+		}
+
+		return newMap;
+	}
 }
 
 internal static class EnumerableExtensions
