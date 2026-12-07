@@ -1,10 +1,8 @@
-using FluentAssertions;
-
-namespace AdventOfCode.Y2024Tests;
+﻿namespace AdventOfCode.Y2024Tests;
 
 public class Day08Tests
 {
-	private readonly string input = @"............
+	private const string Input = @"............
 ........0...
 .....0......
 .......0....
@@ -15,9 +13,9 @@ public class Day08Tests
 ........A...
 .........A..
 ............
-............".ReplaceLineEndings("\n");
+............";
 
-	private readonly string input2 = @"T....#....
+	private const string Input2 = @"T....#....
 ...T......
 .T....#...
 .........#
@@ -26,35 +24,27 @@ public class Day08Tests
 ...#......
 ..........
 ....#.....
-..........".ReplaceLineEndings();
+..........";
 
 	[Fact]
-	public void Part1ShouldMatchExampleCount()
+	public void Part1()
 	{
-		var day = new Day08(input);
+		var day = new Day08(Input);
 
 		var answer = day.Part1();
 
-		answer.Should().Be("14");
+		Assert.Equal("14", answer);
 	}
 
-	[Fact]
-	public void Part2ShouldMatchExampleCount()
+	[Theory]
+	[InlineData(Input, "34")]
+	[InlineData(Input2, "9")]
+	public void Part2(string input, string expected)
 	{
 		var day = new Day08(input);
 
 		var answer = day.Part2();
 
-		answer.Should().Be("34");
-	}
-
-	[Fact]
-	public void Part2ShouldMatchExampleCount2()
-	{
-		var day = new Day08(input2);
-
-		var answer = day.Part2();
-
-		answer.Should().Be("9");
+		Assert.Equal(expected, answer);
 	}
 }

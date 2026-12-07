@@ -21,7 +21,7 @@ internal static class ResolutionService
 		var ctor = (type?.GetConstructor([typeof(string)]))
 			?? throw new InvalidProgramException("Constructor not found");
 
-		return (IAdventDay)ctor.Invoke([input.ReplaceLineEndings("\n")]);
+		return (IAdventDay)ctor.Invoke([input]);
 	}
 
 	extension(IAdventDay day)

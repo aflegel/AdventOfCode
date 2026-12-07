@@ -1,6 +1,4 @@
-﻿using FluentAssertions;
-
-namespace AdventOfCode.Y2021Tests;
+﻿namespace AdventOfCode.Y2021Tests;
 
 public class Day21Tests
 {
@@ -14,7 +12,7 @@ Player 2 starting position: 8";
 
 		var answer = day.Part1();
 
-		answer.Should().Be("739785");
+		Assert.Equal("739785", answer);
 	}
 
 	[Fact]
@@ -24,6 +22,6 @@ Player 2 starting position: 8";
 
 		var answer = day.Part2();
 
-		answer.Should().Be("444356092776315");
+		Assert.Equal("444356092776315", answer);
 	}
 }

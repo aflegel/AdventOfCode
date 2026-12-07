@@ -1,10 +1,8 @@
-using FluentAssertions;
-
-namespace AdventOfCode.Y2024Tests;
+﻿namespace AdventOfCode.Y2024Tests;
 
 public class Day16Tests
 {
-	private readonly string input = @"###############
+	private const string Input = @"###############
 #.......#....E#
 #.#.###.#.###.#
 #.....#.#...#.#
@@ -18,9 +16,9 @@ public class Day16Tests
 #.....#...#.#.#
 #.###.#.#.#.#.#
 #S..#.....#...#
-###############".ReplaceLineEndings("\n");
+###############";
 
-private readonly string input2 = @"#################
+	private const string Input2 = @"#################
 #...#...#...#..E#
 #.#.#.#.#.#.#.#.#
 #.#.#.#...#...#.#
@@ -36,47 +34,29 @@ private readonly string input2 = @"#################
 #.#.#.........#.#
 #.#.#.#########.#
 #S#.............#
-#################".ReplaceLineEndings("\n");
+#################";
 
-
-
-	[Fact]
-	public void Part1ShouldMatchExampleCount()
+	[Theory]
+	[InlineData(Input, "7036")]
+	[InlineData(Input2, "11048")]
+	public void Part1(string input, string expected)
 	{
 		var day = new Day16(input);
 
 		var answer = day.Part1();
 
-		answer.Should().Be("7036");
+		Assert.Equal(expected, answer);
 	}
 
-	[Fact]
-	public void Part1ShouldMatchExampleCount2()
-	{
-		var day = new Day16(input2);
-
-		var answer = day.Part1();
-
-		answer.Should().Be("11048");
-	}
-
-	[Fact]
-	public void Part2ShouldMatchExampleCount()
+	[Theory]
+	[InlineData(Input, "45")]
+	[InlineData(Input2, "64")]
+	public void Part2(string input, string expected)
 	{
 		var day = new Day16(input);
 
 		var answer = day.Part2();
 
-		answer.Should().Be("45");
-	}
-
-	[Fact]
-	public void Part2ShouldMatchExampleCount2()
-	{
-		var day = new Day16(input2);
-
-		var answer = day.Part2();
-
-		answer.Should().Be("64");
+		Assert.Equal(expected, answer);
 	}
 }

@@ -1,6 +1,4 @@
 ﻿using AdventOfCode.Map;
-using FluentAssertions;
-using Xunit;
 
 namespace AdventOfCode.MapTests;
 
@@ -10,35 +8,32 @@ public class TransformationsTests
 	public void RotateShouldReturnMapRotatedClockwise()
 	{
 		var map = Map2D<char>.FromString("abc\ndef");
-
 		var rotated = map.Rotate();
 
-		rotated.Width.Should().Be(2);
-		rotated.Height.Should().Be(3);
-		rotated.ToString().Should().Be("da\neb\nfc");
+		Assert.Equal(2, rotated.Width);
+		Assert.Equal(3, rotated.Height);
+		Assert.Equal("da\neb\nfc", rotated.ToString());
 	}
 
 	[Fact]
 	public void FlipShouldReturnMapReflectedAcrossXAxis()
 	{
 		var map = Map2D<char>.FromString("abc\ndef");
-
 		var flipped = map.FlipHorizontal();
 
-		flipped.Width.Should().Be(3);
-		flipped.Height.Should().Be(2);
-		flipped.ToString().Should().Be("def\nabc");
+		Assert.Equal(3, flipped.Width);
+		Assert.Equal(2, flipped.Height);
+		Assert.Equal("def\nabc", flipped.ToString());
 	}
 
-		[Fact]
+	[Fact]
 	public void FlipShouldReturnMapReflectedAcrossYAxis()
 	{
 		var map = Map2D<char>.FromString("abc\ndef");
-
 		var flipped = map.FlipVertical();
 
-		flipped.Width.Should().Be(3);
-		flipped.Height.Should().Be(2);
-		flipped.ToString().Should().Be("cba\nfed");
+		Assert.Equal(3, flipped.Width);
+		Assert.Equal(2, flipped.Height);
+		Assert.Equal("cba\nfed", flipped.ToString());
 	}
 }

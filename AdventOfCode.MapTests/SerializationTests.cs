@@ -1,6 +1,4 @@
-using Xunit;
-using FluentAssertions;
-using AdventOfCode.Map;
+﻿using AdventOfCode.Map;
 
 namespace AdventOfCode.MapTests;
 
@@ -23,7 +21,6 @@ MXMXAXMASX";
 		var map = Map2D<char>.FromString(input);
 
 		var output = map.ToString();
-
-		output.Should().Be(input);
+		Assert.Equal(input, output);
 	}
 }

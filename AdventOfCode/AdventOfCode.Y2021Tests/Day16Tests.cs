@@ -1,6 +1,4 @@
-﻿using FluentAssertions;
-
-namespace AdventOfCode.Y2021Tests;
+﻿namespace AdventOfCode.Y2021Tests;
 
 public class Day16Tests
 {
@@ -13,7 +11,7 @@ public class Day16Tests
 
 		var answer = day.Part1();
 
-		answer.Should().Be("16");
+		Assert.Equal("16", answer);
 	}
 
 	[Fact]
@@ -23,7 +21,7 @@ public class Day16Tests
 
 		var answer = day.Part1();
 
-		answer.Should().Be("12");
+		Assert.Equal("12", answer);
 	}
 
 	[Fact]
@@ -33,7 +31,7 @@ public class Day16Tests
 
 		var answer = day.Part1();
 
-		answer.Should().Be("23");
+		Assert.Equal("23", answer);
 	}
 
 	[Fact]
@@ -43,7 +41,7 @@ public class Day16Tests
 
 		var answer = day.Part1();
 
-		answer.Should().Be("31");
+		Assert.Equal("31", answer);
 	}
 
 	[Fact]
@@ -53,7 +51,7 @@ public class Day16Tests
 
 		var answer = day.Part2();
 
-		answer.Should().Be("3");
+		Assert.Equal("3", answer);
 	}
 
 	[Fact]
@@ -63,7 +61,7 @@ public class Day16Tests
 
 		var answer = day.Part2();
 
-		answer.Should().Be("54");
+		Assert.Equal("54", answer);
 	}
 
 	[Fact]
@@ -73,7 +71,7 @@ public class Day16Tests
 
 		var answer = day.Part2();
 
-		answer.Should().Be("7");
+		Assert.Equal("7", answer);
 	}
 
 	[Fact]
@@ -83,7 +81,7 @@ public class Day16Tests
 
 		var answer = day.Part2();
 
-		answer.Should().Be("9");
+		Assert.Equal("9", answer);
 	}
 
 	[Fact]
@@ -93,7 +91,7 @@ public class Day16Tests
 
 		var answer = day.Part2();
 
-		answer.Should().Be("1");
+		Assert.Equal("1", answer);
 	}
 
 	[Fact]
@@ -103,7 +101,7 @@ public class Day16Tests
 
 		var answer = day.Part2();
 
-		answer.Should().Be("0");
+		Assert.Equal("0", answer);
 	}
 
 	[Fact]
@@ -113,7 +111,7 @@ public class Day16Tests
 
 		var answer = day.Part2();
 
-		answer.Should().Be("0");
+		Assert.Equal("0", answer);
 	}
 
 	[Fact]
@@ -123,6 +121,6 @@ public class Day16Tests
 
 		var answer = day.Part2();
 
-		answer.Should().Be("1");
+		Assert.Equal("1", answer);
 	}
 }

@@ -1,36 +1,34 @@
-using FluentAssertions;
-
-namespace AdventOfCode.Y2024Tests;
+﻿namespace AdventOfCode.Y2024Tests;
 
 public class Day22Tests
 {
 	private readonly string input = @"1
 10
 100
-2024".ReplaceLineEndings("\n");
+2024";
 
 	private readonly string input2 = @"1
 2
 3
-2024".ReplaceLineEndings("\n");
+2024";
 
 	[Fact]
-	public void Part1ShouldMatchExampleCount()
+	public void Part1()
 	{
 		var day = new Day22(input);
 
 		var answer = day.Part1();
 
-		answer.Should().Be("37327623");
+		Assert.Equal("37327623", answer);
 	}
 
 	[Fact]
-	public void Part2ShouldMatchExampleCount()
+	public void Part2()
 	{
 		var day = new Day22(input2);
 
 		var answer = day.Part2();
 
-		answer.Should().Be("23");
+		Assert.Equal("23", answer);
 	}
 }

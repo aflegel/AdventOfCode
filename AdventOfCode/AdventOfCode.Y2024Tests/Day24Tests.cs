@@ -1,6 +1,4 @@
-﻿using FluentAssertions;
-
-namespace AdventOfCode.Y2024Tests;
+﻿namespace AdventOfCode.Y2024Tests;
 
 public class Day24Tests
 {
@@ -50,16 +48,16 @@ bqk OR frj -> z07
 y03 OR x01 -> nrd
 hwm AND bqk -> z03
 tgd XOR rvg -> z12
-tnw OR pbm -> gnj".ReplaceLineEndings("\n");
+tnw OR pbm -> gnj";
 
 	[Fact]
-	public void Part1ShouldMatchExampleCount()
+	public void Part1()
 	{
 		var day = new Day24(input);
 
 		var answer = day.Part1();
 
-		answer.Should().Be("2024");
+		Assert.Equal("2024", answer);
 	}
 
 	private readonly string input2 = @"x00: 0
@@ -83,7 +81,7 @@ x04 AND y04 -> z04
 x05 AND y05 -> z00";
 
 	[Fact]
-	public void Part2ShouldMatchExampleCount()
+	public void Part2()
 	{
 		var day = new Day24(input2);
 
@@ -91,6 +89,6 @@ x05 AND y05 -> z00";
 
 		// answer.Should().Be("z00,z01,z02,z05");
 		//test is broken
-		answer.Should().Be("z00,z01,z02,z03,z04,z05");
+		Assert.Equal("z00,z01,z02,z03,z04,z05", answer);
 	}
 }

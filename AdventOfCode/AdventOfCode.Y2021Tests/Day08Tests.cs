@@ -1,6 +1,4 @@
-﻿using FluentAssertions;
-
-namespace AdventOfCode.Y2021Tests;
+﻿namespace AdventOfCode.Y2021Tests;
 
 public class Day08Tests
 {
@@ -22,7 +20,7 @@ gcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce
 
 		var answer = day.Part1();
 
-		answer.Should().Be("26");
+		Assert.Equal("26", answer);
 	}
 
 	[Fact]
@@ -32,6 +30,6 @@ gcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce
 
 		var answer = day.Part2();
 
-		answer.Should().Be("61229");
+		Assert.Equal("61229", answer);
 	}
 }

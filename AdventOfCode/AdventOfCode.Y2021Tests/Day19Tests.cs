@@ -1,6 +1,4 @@
-﻿using FluentAssertions;
-
-namespace AdventOfCode.Y2021Tests;
+﻿namespace AdventOfCode.Y2021Tests;
 
 public class Day19Tests
 {
@@ -188,7 +186,7 @@ public class Day19Tests
 
 		var answer = day.Part1();
 
-		answer.Should().Be("79");
+		Assert.Equal("79", answer);
 	}
 
 	[Fact]
@@ -198,6 +196,6 @@ public class Day19Tests
 
 		var answer = day.Part2();
 
-		answer.Should().Be("3621");
+		Assert.Equal("3621", answer);
 	}
 }

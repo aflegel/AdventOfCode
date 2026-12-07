@@ -1,6 +1,4 @@
-using FluentAssertions;
-
-namespace AdventOfCode.Y2024Tests;
+﻿namespace AdventOfCode.Y2024Tests;
 
 public class Day03Tests
 {
@@ -8,22 +6,22 @@ public class Day03Tests
 	private readonly string input2 = @"xmul(2,4)&mul[3,7]!^don't()_mul(5,5)+mul(32,64](mul(11,8)undo()?mul(8,5))";
 
 	[Fact]
-	public void Part1ShouldMatchExampleCount()
+	public void Part1()
 	{
 		var day = new Day03(input);
 
 		var answer = day.Part1();
 
-		answer.Should().Be("161");
+		Assert.Equal("161", answer);
 	}
 
 	[Fact]
-	public void Part2ShouldMatchExampleCount()
+	public void Part2()
 	{
 		var day = new Day03(input2);
 
 		var answer = day.Part2();
 
-		answer.Should().Be("48");
+		Assert.Equal("48", answer);
 	}
 }

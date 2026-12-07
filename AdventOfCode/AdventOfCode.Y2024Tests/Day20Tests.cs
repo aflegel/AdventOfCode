@@ -1,6 +1,4 @@
-using FluentAssertions;
-
-namespace AdventOfCode.Y2024Tests;
+﻿namespace AdventOfCode.Y2024Tests;
 
 public class Day20Tests
 {
@@ -18,25 +16,25 @@ public class Day20Tests
 #.#...#.#.#...#
 #.#.#.#.#.#.###
 #...#...#...###
-###############".ReplaceLineEndings("\n");
+###############";
 
 	[Fact]
-	public void Part1ShouldMatchExampleCount()
+	public void Part1()
 	{
 		var day = new Day20(input);
 
 		var answer = day.Part1();
 
-		answer.Should().Be("0");
+		Assert.Equal("0", answer);
 	}
 
 	[Fact]
-	public void Part2ShouldMatchExampleCount()
+	public void Part2()
 	{
 		var day = new Day20(input);
 
 		var answer = day.Part2();
 
-		answer.Should().Be("0");
+		Assert.Equal("0", answer);
 	}
 }

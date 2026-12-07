@@ -1,6 +1,4 @@
-﻿using FluentAssertions;
-
-namespace AdventOfCode.Y2026Tests;
+﻿namespace AdventOfCode.Y2026Tests;
 
 public class Day06Tests
 {
@@ -13,13 +11,13 @@ public class Day06Tests
 8-3";
 
 	[Fact]
-	public void Part1ShouldMatchExampleCount()
+	public void Part1()
 	{
 		var day = new Day06(input);
 
 		var answer = day.Part1();
 
-		answer.Should().Be("6");
+		Assert.Equal("6", answer);
 	}
 
 	private readonly string inputModified = @"2026-8
@@ -31,11 +29,11 @@ public class Day06Tests
 8-3";
 
 	[Fact]
-	public void Part2ShouldMatchExampleCount()
+	public void Part2()
 	{
 		var day = new Day06(inputModified);
 		//example is 12,12 but it doesn't work for the input supplied
-		day.Invoking(day => day.Part2()).Should().Throw<InvalidProgramException>();
+		Assert.Throws<InvalidProgramException>(day.Part2);
 
 		// var answer = day.Part2();
 

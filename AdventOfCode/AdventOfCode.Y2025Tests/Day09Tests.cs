@@ -1,8 +1,4 @@
-﻿using AdventOfCode.Y2025;
-using FluentAssertions;
-using Xunit;
-
-namespace AdventOfCode.Y2025Tests;
+﻿namespace AdventOfCode.Y2025Tests;
 
 public class Day09Tests
 {
@@ -16,23 +12,22 @@ public class Day09Tests
 7,3";
 
 	[Fact]
-	public void Part1ShouldMatchExampleCount()
+	public void Part1()
 	{
 		var day = new Day09(input);
 
 		var answer = day.Part1();
 
-		answer.Should().Be("50");
+		Assert.Equal("50", answer);
 	}
 
 	[Fact]
-	public void Part2ShouldMatchExampleCount()
+	public void Part2()
 	{
 		var day = new Day09(input);
-		day.Invoking(day => day.Part2()).Should().Throw<NotImplementedException>();
-
+		Assert.Throws<NotImplementedException>(day.Part2);
 		//		var answer = day.Part2();
 
-		//		answer.Should().Be("24");
+		//		Assert.Equal(answer, "24");
 	}
 }

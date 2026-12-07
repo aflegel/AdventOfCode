@@ -1,6 +1,4 @@
-﻿using FluentAssertions;
-
-namespace AdventOfCode.Y2023Tests;
+﻿namespace AdventOfCode.Y2023Tests;
 
 public class Day05Tests
 {
@@ -36,25 +34,25 @@ temperature-to-humidity map:
 
 humidity-to-location map:
 60 56 37
-56 93 4".ReplaceLineEndings("\n");
+56 93 4";
 
 	[Fact]
-	public void Part1ShouldMatchExampleCount()
+	public void Part1()
 	{
 		var day = new Day05(input);
 
 		var answer = day.Part1();
 
-		answer.Should().Be("35");
+		Assert.Equal("35", answer);
 	}
 
 	[Fact]
-	public void Part2ShouldMatchExampleCount()
+	public void Part2()
 	{
 		var day = new Day05(input);
 
 		var answer = day.Part2();
 
-		answer.Should().Be("46");
+		Assert.Equal("46", answer);
 	}
 }

@@ -1,6 +1,4 @@
-using Xunit;
-using FluentAssertions;
-using AdventOfCode.Map;
+﻿using AdventOfCode.Map;
 using System.Linq;
 
 namespace AdventOfCode.MapTests;
@@ -23,11 +21,11 @@ MXMXAXMASX";
 	{
 		var map = Map2D<char>.FromString(input);
 
-		var r0 = string.Join("", map.Row(0).Select(s => s.Item2));
-		r0.Should().Be("MMMSXXMASM");
+		var r0 = string.Join("", map.Row(0).Select(s => s.value));
+		Assert.Equal("MMMSXXMASM", r0);
 
-		var r5 = string.Join("", map.Row(5).Select(s => s.Item2));
-		r5.Should().Be("XXAMMXXAMA");
+		var r5 = string.Join("", map.Row(5).Select(s => s.value));
+		Assert.Equal("XXAMMXXAMA", r5);
 	}
 
 	[Fact]
@@ -35,10 +33,10 @@ MXMXAXMASX";
 	{
 		var map = Map2D<char>.FromString(input);
 
-		var r0 = string.Join("", map.Column(0).Select(s => s.Item2));
-		r0.Should().Be("MMAMXXSSMM");
+		var r0 = string.Join("", map.Column(0).Select(s => s.value));
+		Assert.Equal("MMAMXXSSMM", r0);
 
-		var r5 = string.Join("", map.Column(5).Select(s => s.Item2));
-		r5.Should().Be("XMMSMXAAXX");
+		var r5 = string.Join("", map.Column(5).Select(s => s.value));
+		Assert.Equal("XMMSMXAAXX", r5);
 	}
 }

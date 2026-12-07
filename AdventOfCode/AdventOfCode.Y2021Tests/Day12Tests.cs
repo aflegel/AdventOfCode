@@ -1,10 +1,8 @@
-﻿using FluentAssertions;
-
-namespace AdventOfCode.Y2021Tests;
+﻿namespace AdventOfCode.Y2021Tests;
 
 public class Day12Tests
 {
-	private readonly string input = @"start-A
+	private const string Input1 = @"start-A
 start-b
 A-c
 A-b
@@ -12,7 +10,7 @@ b-d
 A-end
 b-end";
 
-	private readonly string input2 = @"dc-end
+	private const string Input2 = @"dc-end
 HN-start
 start-kj
 dc-start
@@ -23,7 +21,7 @@ kj-sa
 kj-HN
 kj-dc";
 
-	private readonly string input3 = @"fs-end
+	private const string Input3 = @"fs-end
 he-DX
 fs-he
 start-DX
@@ -42,63 +40,29 @@ zg-he
 pj-fs
 start-RW";
 
-	[Fact]
-	public void Part1SouldMatchExampleCount()
+	[Theory]
+	[InlineData(Input1, "10")]
+	[InlineData(Input2, "19")]
+	[InlineData(Input3, "226")]
+	public void Part1SouldMatchExampleCount(string input, string expected)
 	{
 		var day = new Day12(input);
 
 		var answer = day.Part1();
 
-		answer.Should().Be("10");
+		Assert.Equal(expected, answer);
 	}
 
-	[Fact]
-	public void Part1SouldMatchExampleCount2()
-	{
-		var day = new Day12(input2);
-
-		var answer = day.Part1();
-
-		answer.Should().Be("19");
-	}
-
-	[Fact]
-	public void Part1SouldMatchExampleCount3()
-	{
-		var day = new Day12(input3);
-
-		var answer = day.Part1();
-
-		answer.Should().Be("226");
-	}
-
-	[Fact]
-	public void Part2SouldMatchExampleCount()
+	[Theory]
+	[InlineData(Input1, "36")]
+	[InlineData(Input2, "103")]
+	[InlineData(Input3, "3509")]
+	public void Part2SouldMatchExampleCount(string input, string expected)
 	{
 		var day = new Day12(input);
 
 		var answer = day.Part2();
 
-		answer.Should().Be("36");
-	}
-
-	[Fact]
-	public void Part2SouldMatchExampleCount2()
-	{
-		var day = new Day12(input2);
-
-		var answer = day.Part2();
-
-		answer.Should().Be("103");
-	}
-
-	[Fact]
-	public void Part2SouldMatchExampleCount3()
-	{
-		var day = new Day12(input3);
-
-		var answer = day.Part2();
-
-		answer.Should().Be("3509");
+		Assert.Equal(expected, answer);
 	}
 }

@@ -1,6 +1,4 @@
-﻿using FluentAssertions;
-
-namespace AdventOfCode.Y2025Tests;
+﻿namespace AdventOfCode.Y2025Tests;
 
 public class Day08Tests
 {
@@ -26,25 +24,25 @@ public class Day08Tests
 425,690,689";
 
 	[Fact]
-	public void Part1ShouldMatchExampleCount()
+	public void Part1()
 	{
 		var day = new Day08(input);
-		day.Invoking(day => day.Part1()).Should().Throw<ArgumentOutOfRangeException>();
+		Assert.Throws<ArgumentOutOfRangeException>(day.Part1);
 
 		/* fails when in the production build. test requires 10 loops, prod requires 1000
 			var answer = day.Part1();
 
-			answer.Should().Be("40");
+			Assert.Equal(answer, "40");
 		*/
 	}
 
 	[Fact]
-	public void Part2ShouldMatchExampleCount()
+	public void Part2()
 	{
 		var day = new Day08(input);
 
 		var answer = day.Part2();
 
-		answer.Should().Be("25272");
+		Assert.Equal("25272", answer);
 	}
 }

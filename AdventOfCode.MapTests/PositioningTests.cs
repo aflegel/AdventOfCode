@@ -1,6 +1,4 @@
-using Xunit;
-using FluentAssertions;
-using AdventOfCode.Map;
+﻿using AdventOfCode.Map;
 using System.Collections.Generic;
 
 namespace AdventOfCode.MapTests;
@@ -26,15 +24,15 @@ MXMXAXMASX";
 
 		var adj = map.GetAdjacent(testPos);
 		var expected = new List<Position2D>() { new(1, 0), new(1, 1), new(0, 1) };
-		adj.Should().BeEquivalentTo(expected);
+		Assert.Equivalent(expected, adj);
 
 		var orth = map.GetOrthogonal(testPos);
 		expected = [new(1, 0), new(0, 1)];
-		orth.Should().BeEquivalentTo(expected);
+		Assert.Equivalent(expected, orth);
 
 		var diag = map.GetDiagonal(testPos);
 		expected = [new(1, 1)];
-		diag.Should().BeEquivalentTo(expected);
+		Assert.Equivalent(expected, diag);
 	}
 
 	[Fact]
@@ -45,15 +43,15 @@ MXMXAXMASX";
 
 		var adj = map.GetAdjacent(testPos);
 		var expected = new List<Position2D>() { new(4, 5), new(4, 4), new(5, 4), new(6, 4), new(6, 5), new(6, 6), new(5, 6), new(4, 6) };
-		adj.Should().BeEquivalentTo(expected);
+	Assert.Equivalent(expected, adj);
 
 		var orth = map.GetOrthogonal(testPos);
 		expected = [new(4, 5), new(6, 5), new(5, 4), new(5, 6)];
-		orth.Should().BeEquivalentTo(expected);
+		Assert.Equivalent(expected,orth);
 
 		var diag = map.GetDiagonal(testPos);
 		expected = [new(4, 4), new(6, 6), new(4, 6), new(6, 4)];
-		diag.Should().BeEquivalentTo(expected);
+		Assert.Equivalent(expected, diag);
 	}
 
 	[Fact]
@@ -64,6 +62,6 @@ MXMXAXMASX";
 
 		var adj = map.GetNeighbours(testPos, [Direction.DownLeft, Direction.Right]);
 		var expected = new List<Position2D>() { new(4, 6), new(6, 5) };
-		adj.Should().BeEquivalentTo(expected);
+		Assert.Equivalent(expected, adj);
 	}
 }

@@ -1,28 +1,26 @@
-﻿using FluentAssertions;
-
-namespace AdventOfCode.Y2026Tests;
+﻿namespace AdventOfCode.Y2026Tests;
 
 public class Day05Tests
 {
 	private readonly string input = @"[9] [*9] [/2] [1->9] [oct] [bksp]";
 
 	[Fact]
-	public void Part1ShouldMatchExampleCount()
+	public void Part1()
 	{
 		var day = new Day05(input);
 
 		var answer = day.Part1();
 
-		answer.Should().Be("4268");
+		Assert.Equal("4268", answer);
 	}
 
 	[Fact]
-	public void Part2ShouldMatchExampleCount()
+	public void Part2()
 	{
 		var day = new Day05(input);
 
 		var answer = day.Part2();
 
-		answer.Should().Be("35332647");
+		Assert.Equal("35332647", answer);
 	}
 }
