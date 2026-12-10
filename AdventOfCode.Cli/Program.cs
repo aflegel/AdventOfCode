@@ -54,9 +54,10 @@ internal class CliHandler
 			{
 				Console.WriteLine("This part hasn't been implmented yet");
 			}
-			catch (Exception)
+			catch (Exception e)
 			{
 				Console.WriteLine("Something else went wrong");
+				Console.WriteLine(e.Message);
 			}
 
 			return 0;

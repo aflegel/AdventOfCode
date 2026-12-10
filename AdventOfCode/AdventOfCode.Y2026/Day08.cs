@@ -31,11 +31,11 @@ public class Day08 : IAdventDay
 	private char AntiCryptography(long target)
 	{
 		if (target < PasswordSeed.Length)
-			return PasswordSeed.ElementAt((int)target);
+			return PasswordSeed[(int)target];
 
-		var step = Math.Ceiling((-1 + Math.Sqrt(1 + 8 * (target - PasswordSeed.Length) + 1)) / 2d);
-		var offset = target - (PasswordSeed.Length + step * (step - 1) / 2);
+		var step = Math.Ceiling(CommonMath.QuadraticFormula(1, 1, -2 * (target - PasswordSeed.Length + 1)));
+		var offset = target - (PasswordSeed.Length + CommonMath.TriangleNumber((long)step - 1));
 
-		return AntiCryptography((long)Math.Ceiling(2 * (double)(step - 1) - offset - 1));
+		return AntiCryptography((long)Math.Ceiling((2d * step) - 1 - offset - 1));
 	}
 }
